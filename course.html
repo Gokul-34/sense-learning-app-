@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course Details - Sense</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="course">
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">Sense</a>
+
+      <form id="search-form" class="search-bar">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="What do you want to learn?"
+          aria-label="Search courses"
+        />
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Browse Courses</a>
+        <a href="paths.html" class="nav-link">Learning Paths</a>
+        <a href="my-learning.html" class="nav-link">
+          My Learning (<span id="enrolled-count">0</span>)
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-body">
+    <a href="index.html" class="back-link">&larr; Back to all courses</a>
+    <div id="course-detail"></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

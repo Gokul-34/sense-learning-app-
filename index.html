@@ -1,207 +1,73 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sense | Online Courses, Certificates &amp; Degrees from Top Universities</title>
-  <meta name="description" content="Learn without limits with over 7,000 courses, Professional Certificates, and online degrees from world-class universities and leading companies." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/tokens.css" />
-  <link rel="stylesheet" href="css/layout.css" />
-  <link rel="stylesheet" href="css/components.css" />
-  <link rel="stylesheet" href="css/pages.css" />
+  <title>Sense - Simple Online Courses</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-  <!-- Skip Link for Accessibility -->
-  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- Top Coursera-style Audience Utility Strip -->
-  <div class="utility-bar" id="utility-bar">
-    <div class="container utility-bar__inner">
-      <nav class="utility-bar__nav" aria-label="Audience Switcher">
-        <a href="#/" class="utility-link is-active" data-audience="individuals">For Individuals</a>
-        <a href="#/enterprise" class="utility-link" data-audience="businesses">For Businesses</a>
-        <a href="#/degrees" class="utility-link" data-audience="universities">For Universities</a>
-        <a href="#/enterprise?sector=government" class="utility-link" data-audience="governments">For Governments</a>
-      </nav>
-      <div class="utility-bar__promo">
-        <span>New: Master Generative AI Skills with Sense Plus</span>
-        <button type="button" class="utility-promo-btn" data-action="open-plus">Save 40% today</button>
-      </div>
-    </div>
-  </div>
 
-  <!-- Primary Sticky Header -->
-  <header class="site-header" id="site-header">
-    <div class="container header-inner">
-      <div class="header-left">
-        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        </button>
+  <body data-page="home">
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a href="index.html" class="brand">Sense</a>
 
-        <a href="#/" class="brand-logo" aria-label="Sense Home">
-          <span class="brand-wordmark">sense</span>
-        </a>
-
-        <!-- Explore Mega Menu Trigger -->
-        <div class="explore-wrapper" id="explore-wrapper">
-          <button type="button" class="explore-btn" id="explore-btn" aria-expanded="false" aria-controls="explore-megamenu">
-            <span>Explore</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-
-          <!-- Coursera-style Explore Mega Menu -->
-          <div class="megamenu" id="explore-megamenu" role="region" aria-label="Explore catalog" hidden>
-            <div class="megamenu__inner">
-              <div class="megamenu__domains" id="megamenu-domains"></div>
-              <div class="megamenu__details" id="megamenu-details"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Global Live Search Bar -->
-        <form class="header-search" id="header-search-form" role="search">
-          <input
-            type="search"
-            id="header-search-input"
-            class="header-search__input"
-            placeholder="What do you want to learn?"
-            aria-label="Search courses, skills, or certificates"
-            autocomplete="off"
-          />
-          <button type="submit" class="header-search__btn" aria-label="Search">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          </button>
-          <div class="search-autocomplete" id="search-autocomplete" hidden></div>
+        <form id="search-form" class="search-bar">
+          <input type="text" id="search-input" placeholder="What do you want to learn?" aria-label="Search courses" />
+          <button type="submit" class="btn btn-primary">Search</button>
         </form>
-      </div>
 
-      <nav class="header-right" aria-label="Primary Navigation">
-        <a href="#/degrees" class="nav-link" data-nav="degrees">Online Degrees</a>
-        <a href="#/careers" class="nav-link" data-nav="careers">Find your New Career</a>
-        <a href="#/browse" class="nav-link" data-nav="browse">Catalog</a>
-        <a href="#/my-learning" class="nav-link nav-link--learning" data-nav="my-learning" id="nav-my-learning">
-          <span>My Learning</span>
-          <span class="nav-badge" id="nav-learning-badge" hidden>0</span>
-        </a>
-        <div class="header-auth" id="header-auth">
-          <button type="button" class="btn-text" data-action="open-login">Log In</button>
-          <button type="button" class="btn btn-primary btn-sm" data-action="open-signup">Join for Free</button>
-        </div>
-      </nav>
-    </div>
-
-    <!-- Mobile Navigation Drawer -->
-    <div class="mobile-drawer" id="mobile-drawer" hidden>
-      <div class="mobile-drawer__content">
-        <a href="#/" class="mobile-nav-item">Home</a>
-        <a href="#/browse" class="mobile-nav-item">Explore Full Catalog</a>
-        <a href="#/careers" class="mobile-nav-item">Career Certificates</a>
-        <a href="#/degrees" class="mobile-nav-item">Online Degrees</a>
-        <a href="#/my-learning" class="mobile-nav-item">My Learning</a>
-        <a href="#/enterprise" class="mobile-nav-item">For Businesses</a>
-        <div class="mobile-drawer__auth" id="mobile-drawer-auth"></div>
-      </div>
-    </div>
-  </header>
-
-  <!-- Main Single-Page View Container -->
-  <main id="main-content" class="main-content" tabindex="-1"></main>
-
-  <!-- Coursera-style Footer -->
-  <footer class="site-footer" id="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <h3 class="footer-heading">Sense</h3>
-          <ul class="footer-links">
-            <li><a href="#/browse">About</a></li>
-            <li><a href="#/browse?type=Certificate">What We Offer</a></li>
-            <li><a href="#/enterprise">Leadership &amp; Enterprise</a></li>
-            <li><a href="#/careers">Careers</a></li>
-            <li><a href="#/browse">Catalog</a></li>
-            <li><a href="#/plus" data-action="open-plus">Sense Plus</a></li>
-            <li><a href="#/degrees">Professional Certificates</a></li>
-            <li><a href="#/degrees">MasterTrack&reg; Certificates</a></li>
-            <li><a href="#/degrees">Degrees</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h3 class="footer-heading">Community</h3>
-          <ul class="footer-links">
-            <li><a href="#/my-learning">Learners</a></li>
-            <li><a href="#/browse">Partners</a></li>
-            <li><a href="#/careers">Beta Testers</a></li>
-            <li><a href="#/browse">Blog</a></li>
-            <li><a href="#/browse?domain=Computer+Science">The Sense Podcast</a></li>
-            <li><a href="#/browse?domain=Data+Science">Tech Blog</a></li>
-            <li><a href="#/enterprise">Teaching Center</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h3 class="footer-heading">More</h3>
-          <ul class="footer-links">
-            <li><a href="#/browse">Press</a></li>
-            <li><a href="#/enterprise">Investors</a></li>
-            <li><a href="#/browse">Terms</a></li>
-            <li><a href="#/browse">Privacy</a></li>
-            <li><a href="#/browse">Help Center</a></li>
-            <li><a href="#/browse">Accessibility</a></li>
-            <li><a href="#/browse">Contact</a></li>
-            <li><a href="#/browse">Directory</a></li>
-          </ul>
-        </div>
-        <div class="footer-col footer-col--apps">
-          <h3 class="footer-heading">Learn Anywhere</h3>
-          <p class="footer-app-copy">Download courses for offline viewing and learn on your schedule across desktop, tablet, and mobile.</p>
-          <div class="app-badges">
-            <button type="button" class="app-store-badge" data-action="show-toast" data-message="iOS App link copied — available on App Store">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.05.62-2.71 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.07-.52 2.71-1.3z"/></svg>
-              <span><small>Download on the</small><strong>App Store</strong></span>
-            </button>
-            <button type="button" class="app-store-badge" data-action="show-toast" data-message="Android App link copied — available on Google Play">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5v-17c0-.83.67-1.5 1.5-1.5.31 0 .61.1.86.28l14.12 8.5c.71.43.94 1.35.51 2.06-.13.21-.3.38-.51.51l-14.12 8.5c-.71.43-1.63.2-2.06-.51-.19-.31-.3-.67-.3-1.04z"/></svg>
-              <span><small>GET IT ON</small><strong>Google Play</strong></span>
-            </button>
+                <nav class="nav-links" aria-label="Main navigation">
+                  <a href="index.html" class="nav-link active">Browse Courses</a>
+                  <a href="my-learning.html" class="nav-link">
+                    My Learning (<span id="enrolled-count">0</span>)
+                  </a>
+            </nav>
           </div>
-          <div class="certified-b-badge">
-            <span class="b-circle">B</span>
-            <div>
-              <strong>Certified Corporation</strong>
-              <span>Committed to accessible global education</span>
-            </div>
-          </div>
-        </div>
-      </div>
+        </header>
 
-      <div class="footer-bottom">
-        <p class="footer-copyright">&copy; 2026 Sense Learning Inc. All rights reserved.</p>
-        <div class="footer-socials" aria-label="Social Media">
-          <a href="#/" aria-label="LinkedIn" title="LinkedIn">in</a>
-          <a href="#/" aria-label="YouTube" title="YouTube">&#9654;</a>
-          <a href="#/" aria-label="X" title="X">X</a>
-          <a href="#/" aria-label="Instagram" title="Instagram">IG</a>
-        </div>
-      </div>
-    </div>
-  </footer>
+            <main class="container page-body">
+              <section class="hero">
+                <div class="hero-content">
+                  <h1>Learn without limits</h1>
+                  <p>
+                    Build practical skills with simple, self-paced online courses in
+                    programming, data science, business, and design.
+                  </p>
+                  <a href="#catalog" class="btn btn-primary">Explore Courses</a>
+                </div>
+    </section>
 
-  <!-- Shared Modal Root -->
-  <div class="modal-backdrop" id="modal-backdrop" hidden>
-    <div class="modal-dialog" id="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title"></div>
-  </div>
+            <section id="catalog" class="catalog-section">
+              <div class="catalog-top">
+                <h2>Explore Courses</h2>
+                <div class="filter-controls">
+                  <label for="level-filter" class="sr-only">Filter by level</label>
+                  <select id="level-filter">
+                    <option value="All">All Levels</option>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                  </select>
+                </div>
+              </div>
 
-  <!-- Toast Notification Container -->
-  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+                <div id="category-filters" class="category-pills">
+                  <button type="button" class="pill active" data-category="All">All</button>
+                  <button type="button" class="pill" data-category="Computer Science">Computer Science</button>
+                  <button type="button" class="pill" data-category="Data Science">Data Science</button>
+                  <button type="button" class="pill" data-category="Business">Business</button>
+                  <button type="button" class="pill" data-category="Design">Design</button>
+                </div>
 
-  <!-- Application Scripts -->
-  <script defer src="js/data.js"></script>
-  <script defer src="js/state.js"></script>
-  <script defer src="js/components.js"></script>
-  <script defer src="js/player.js"></script>
-  <script defer src="js/pages.js"></script>
-  <script defer src="js/app.js"></script>
-</body>
+    <p id="results-count" class="results-count"></p>
+
+    <div id="course-grid" class="course-grid"></div>
+    </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+
 </html>
