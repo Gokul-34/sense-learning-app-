@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-bs-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sense — Welcome to Self-Paced Mastery</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body data-page="welcome">
+  <header class="sense-navbar sticky-top">
+    <div class="container-fluid ps-2 pe-3 ps-md-3 pe-md-4 d-flex align-items-center justify-content-between flex-wrap gap-3">
+      <div class="d-flex align-items-center gap-2 gap-sm-3">
+        <button type="button" id="sidebar-toggle-btn" class="sidebar-toggle-btn" aria-label="Toggle navigation sidebar" aria-expanded="true">
+          <span class="hamburger-lines">
+            <span></span><span></span><span></span>
+          </span>
+        </button>
+
+        <a href="index.html" class="sense-logo" aria-label="Sense Home">
+          <span class="sense-logo-word">Sense</span>
+        </a>
+      </div>
+
+      <form id="search-form" class="search-bar flex-grow-1">
+        <span class="search-icon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </span>
+        <input type="text" id="search-input" placeholder="Search courses, skills..." aria-label="Search courses" />
+        <span class="search-kbd">/</span>
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <aside id="sense-sidebar" class="sense-sidebar" aria-label="Sidebar navigation and profile">
+      <div id="profile-menu-container"></div>
+
+      <div class="sidebar-section-label">Explore</div>
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <a href="index.html" class="sidebar-link active" style="--nav-i:0;">
+          <span class="sidebar-link-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          </span>
+          <span class="sidebar-link-text">Welcome</span>
+        </a>
+        <a href="courses.html" class="sidebar-link" style="--nav-i:1;">
+          <span class="sidebar-link-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          </span>
+          <span class="sidebar-link-text">Browse Courses</span>
+        </a>
+        <a href="paths.html" class="sidebar-link" style="--nav-i:2;">
+          <span class="sidebar-link-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="6" cy="19" r="3"></circle><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"></path><circle cx="18" cy="5" r="3"></circle></svg>
+          </span>
+          <span class="sidebar-link-text">Learning Paths</span>
+        </a>
+        <a href="my-learning.html" class="sidebar-link" style="--nav-i:3;">
+          <span class="sidebar-link-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+          </span>
+          <span class="sidebar-link-text">My Learning</span>
+          <span id="enrolled-count" class="nav-badge">0</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom-actions">
+        <div class="sidebar-goal-card">
+          <div class="small fw-bold mb-1">Active Study Target</div>
+          <div id="sidebar-goal-summary" class="small text-muted">30 min/day • All</div>
+        </div>
+        <button type="button" id="sidebar-logout-btn" class="sidebar-logout-btn" aria-label="Logout">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          <span class="sidebar-logout-text">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <main class="w-100">
+        <!-- Multi-Layer Parallax Hero Section -->
+        <section class="welcome-hero" data-mouse-scene>
+          <div class="hero-parallax-bg">
+            <div class="bg-grid-pattern" data-parallax="0.12"></div>
+            <div class="aurora-orb orb-1" data-parallax="-0.22" data-parallax-x="0.08"></div>
+            <div class="aurora-orb orb-2" data-parallax="0.24" data-parallax-x="-0.08"></div>
+            <div class="aurora-orb orb-3" data-parallax="-0.16"></div>
+          </div>
+
+          <div class="container-fluid px-3 px-md-4 px-xl-5 position-relative" style="z-index:2;">
+            <div class="row g-4 g-xl-5 align-items-center">
+              <div class="col-12 col-lg-7">
+                <div class="hero-eyebrow" data-reveal="fade-down">
+                  <span class="pulse-dot"></span>
+                  <span id="welcome-eyebrow-text">Welcome — Self-paced mastery starts here</span>
+                </div>
+
+                <h1 class="hero-title" data-reveal="fade-up" data-reveal-delay="70">
+                  Learn Modern Skills with <span class="text-gradient">Clarity &amp; Momentum</span>
+                </h1>
+
+                <p class="hero-subtitle" data-reveal="fade-up" data-reveal-delay="140">
+                  Master Computer Science, Data Science, Business, and Design through structured university-grade syllabi, guided career paths, and real-time lesson tracking.
+                </p>
+
+                <div class="d-flex flex-wrap gap-3 mb-4" data-reveal="fade-up" data-reveal-delay="210">
+                  <a href="courses.html" class="btn btn-primary btn-lg px-4">
+                    Explore Courses
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                  </a>
+                  <a href="paths.html" class="btn btn-outline btn-lg px-4">View Learning Paths</a>
+                  <a href="my-learning.html" id="welcome-resume-btn" class="btn btn-enrolled btn-lg px-4" style="display:none;">
+                    Resume My Learning
+                  </a>
+                </div>
+
+                <div class="hero-trust-row" data-reveal="fade-up" data-reveal-delay="270">
+                  <span class="hero-trust-item">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    100% Free &amp; Self-Paced
+                  </span>
+                  <span class="hero-trust-item">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    Instant Progress Tracking
+                  </span>
+                  <span class="hero-trust-item">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    3 Curated Career Paths
+                  </span>
+                </div>
+              </div>
+
+              <div class="col-12 col-lg-5">
+                <div class="hero-visual" data-reveal="zoom-in" data-reveal-delay="160">
+                  <div class="hero-stack" data-parallax="-0.08">
+                    <div class="hero-float-wrap-1" data-mouse-depth="-18">
+                      <div class="hero-float-card hero-sub-card-1">
+                        <div class="float-icon-box">
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                        </div>
+                        <div>
+                          <div style="font-size:13px;font-weight:700;">4.8 / 5.0 Avg Rating</div>
+                          <div style="font-size:11px;color:var(--text-muted);">Top University Curricula</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div data-mouse-depth="10">
+                      <div id="hero-live-course-card" class="hero-main-card" data-tilt></div>
+                    </div>
+
+                    <div class="hero-float-wrap-2" data-mouse-depth="22">
+                      <div class="hero-float-card hero-sub-card-2">
+                        <div class="float-icon-box emerald">
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        </div>
+                        <div>
+                          <div style="font-size:13px;font-weight:700;">Structured Milestones</div>
+                          <div style="font-size:11px;color:var(--text-muted);">Syncs automatically in browser</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Animated Count-Up Metrics Band -->
+        <section class="metrics-band">
+          <div class="container-fluid px-3 px-md-4 px-xl-5">
+            <div class="row g-3" data-reveal-stagger="80">
+              <div class="col-6 col-xl-3">
+                <div class="metric-card" data-reveal="fade-up" data-tilt>
+                  <div class="metric-value" data-count-to="8" data-count-suffix="+">8+</div>
+                  <div class="metric-label">Curated Self-Paced Courses</div>
+                </div>
+              </div>
+              <div class="col-6 col-xl-3">
+                <div class="metric-card" data-reveal="fade-up" data-tilt>
+                  <div class="metric-value" data-count-to="32">32</div>
+                  <div class="metric-label">Actionable Video &amp; Lab Modules</div>
+                </div>
+              </div>
+              <div class="col-6 col-xl-3">
+                <div class="metric-card" data-reveal="fade-up" data-tilt>
+                  <div class="metric-value" data-count-to="3">3</div>
+                  <div class="metric-label">Guided Career Learning Paths</div>
+                </div>
+              </div>
+              <div class="col-6 col-xl-3">
+                <div class="metric-card" data-reveal="fade-up" data-tilt>
+                  <div class="metric-value" data-count-to="4.8" data-count-decimals="1" data-count-suffix=" ★">4.8 ★</div>
+                  <div class="metric-label">Average Course Quality</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Scroll-Linked Storytelling: How Sense Works -->
+        <section class="section-pad" data-scroll-container>
+          <div class="container-fluid px-3 px-md-4 px-xl-5">
+            <div class="row g-4 g-xl-5 align-items-start">
+              <div class="col-12 col-lg-5">
+                <div class="story-sticky" data-reveal="fade-right">
+                  <span class="section-tag">How Sense Works</span>
+                  <h2 class="h2 fw-bold mb-3">Built for focus, designed to keep you moving forward.</h2>
+                  <p class="text-secondary mb-4" style="line-height:1.7;">
+                    No overwhelming clutter or paywalls. Pick a track, follow clear weekly modules, check off every lesson as you master it, and watch your progress compound across paths.
+                  </p>
+                  <a href="courses.html" class="btn btn-primary">Start Exploring Now</a>
+                </div>
+              </div>
+
+              <div class="col-12 col-lg-7">
+                <div class="story-timeline">
+                  <div class="story-progress-track">
+                    <div class="story-progress-fill" data-scroll-line></div>
+                  </div>
+
+                  <article class="story-step" data-reveal="fade-left">
+                    <div class="step-num">STEP 01</div>
+                    <h3 class="h5 fw-bold mb-2">Choose Your Discipline or Career Path</h3>
+                    <p class="text-secondary mb-0">Browse courses by category and difficulty, or follow a curated Learning Path combining complementary skills from foundations to mastery.</p>
+                  </article>
+
+                  <article class="story-step" data-reveal="fade-left" data-reveal-delay="80">
+                    <div class="step-num">STEP 02</div>
+                    <h3 class="h5 fw-bold mb-2">Enroll in One Click &amp; Set Daily Goals</h3>
+                    <p class="text-secondary mb-0">Open your Profile dropdown inside the sidebar anytime to configure your daily study target, track focus, and light/dark workspace theme.</p>
+                  </article>
+
+                  <article class="story-step" data-reveal="fade-left" data-reveal-delay="140">
+                    <div class="step-num">STEP 03</div>
+                    <h3 class="h5 fw-bold mb-2">Check Off Lessons &amp; Track Mastery</h3>
+                    <p class="text-secondary mb-0">Every completed lesson updates your circular progress ring, path completion meter, and My Learning dashboard in real time.</p>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dynamic Category Showcase -->
+        <section class="section-pad pt-2">
+          <div class="container-fluid px-3 px-md-4 px-xl-5">
+            <div class="text-center mx-auto mb-4" style="max-width:640px;" data-reveal="fade-up">
+              <span class="section-tag">Explore Disciplines</span>
+              <h2 class="h2 fw-bold mb-2">Four High-Impact Tracks</h2>
+              <p class="text-secondary">Jump straight into the domain that aligns with your goals.</p>
+            </div>
+
+            <div class="row g-3 g-md-4" data-reveal-stagger="80">
+              <div class="col-12 col-sm-6 col-xl-3">
+                <a href="courses.html?category=Computer%20Science" class="cat-card" data-tilt data-reveal="fade-up">
+                  <div class="cat-icon banner-cs">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                  </div>
+                  <h3 class="h5 fw-bold mb-2">Computer Science</h3>
+                  <p>HTML, CSS, JavaScript, and Python fundamentals from zero to building real projects.</p>
+                  <div class="cat-footer">
+                    <span data-cat-count="Computer Science">2 courses</span>
+                    <span>Explore &rarr;</span>
+                  </div>
+                </a>
+              </div>
+
+              <div class="col-12 col-sm-6 col-xl-3">
+                <a href="courses.html?category=Data%20Science" class="cat-card" data-tilt data-reveal="fade-up">
+                  <div class="cat-icon banner-ds">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                  </div>
+                  <h3 class="h5 fw-bold mb-2">Data Science</h3>
+                  <p>SQL querying, clean data storytelling, and supervised machine learning intuition.</p>
+                  <div class="cat-footer">
+                    <span data-cat-count="Data Science">2 courses</span>
+                    <span>Explore &rarr;</span>
+                  </div>
+                </a>
+              </div>
+
+              <div class="col-12 col-sm-6 col-xl-3">
+                <a href="courses.html?category=Business" class="cat-card" data-tilt data-reveal="fade-up">
+                  <div class="cat-icon banner-biz">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                  </div>
+                  <h3 class="h5 fw-bold mb-2">Business</h3>
+                  <p>Agile project leadership, milestones, SEO fundamentals, and campaign metrics.</p>
+                  <div class="cat-footer">
+                    <span data-cat-count="Business">2 courses</span>
+                    <span>Explore &rarr;</span>
+                  </div>
+                </a>
+              </div>
+
+              <div class="col-12 col-sm-6 col-xl-3">
+                <a href="courses.html?category=Design" class="cat-card" data-tilt data-reveal="fade-up">
+                  <div class="cat-icon banner-des">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="13.5" cy="6.5" r=".5"></circle><circle cx="17.5" cy="10.5" r=".5"></circle><circle cx="8.5" cy="7.5" r=".5"></circle><circle cx="6.5" cy="12.5" r=".5"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path></svg>
+                  </div>
+                  <h3 class="h5 fw-bold mb-2">Design</h3>
+                  <p>UI/UX wireframing, visual hierarchy, color contrast, and inclusive web accessibility.</p>
+                  <div class="cat-footer">
+                    <span data-cat-count="Design">2 courses</span>
+                    <span>Explore &rarr;</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Featured Courses Preview -->
+        <section class="section-pad pt-2">
+          <div class="container-fluid px-3 px-md-4 px-xl-5">
+            <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4" data-reveal="fade-up">
+              <div>
+                <span class="section-tag">Featured Courses</span>
+                <h2 class="h2 fw-bold mb-1">Start With Learner Favorites</h2>
+                <p class="text-secondary mb-0">Enroll directly or inspect full syllabi and skill tags.</p>
+              </div>
+              <a href="courses.html" class="btn btn-outline">View All 8 Courses &rarr;</a>
+            </div>
+
+            <div id="welcome-featured-courses" class="row g-4"></div>
+          </div>
+        </section>
+
+        <!-- Dynamic Learner Outcomes Marquee -->
+        <section class="marquee-section">
+          <div class="container-fluid px-3 px-md-4 px-xl-5 mb-3" data-reveal="fade-up">
+            <span class="section-tag">Learner Momentum</span>
+            <h2 class="h4 fw-bold">Skills That Compound Every Week</h2>
+          </div>
+          <div class="marquee-wrapper">
+            <div class="marquee-track">
+              <article class="outcome-card">
+                <p class="outcome-quote">“The structured 4-lesson format made Flexbox, Grid, and JS DOM events click in a single weekend.”</p>
+                <div class="outcome-author"><span class="outcome-badge">RP</span><span>Riya Patel &middot; Web Foundation</span></div>
+              </article>
+              <article class="outcome-card">
+                <p class="outcome-quote">“Going from spreadsheet cleaning straight into SQL queries and regression models felt seamless.”</p>
+                <div class="outcome-author"><span class="outcome-badge">DK</span><span>David Kim &middot; Data &amp; ML Path</span></div>
+              </article>
+              <article class="outcome-card">
+                <p class="outcome-quote">“Accessibility habits + UI hierarchy transformed how I design buttons, focus rings, and forms.”</p>
+                <div class="outcome-author"><span class="outcome-badge">AL</span><span>Ananya Rao &middot; Product Design</span></div>
+              </article>
+              <article class="outcome-card">
+                <p class="outcome-quote">“Setting a 30 min/day target and watching my Learning Path percentage climb keeps me consistent.”</p>
+                <div class="outcome-author"><span class="outcome-badge">MJ</span><span>Marcus Jones &middot; Business Track</span></div>
+              </article>
+              <article class="outcome-card" aria-hidden="true">
+                <p class="outcome-quote">“The structured 4-lesson format made Flexbox, Grid, and JS DOM events click in a single weekend.”</p>
+                <div class="outcome-author"><span class="outcome-badge">RP</span><span>Riya Patel &middot; Web Foundation</span></div>
+              </article>
+              <article class="outcome-card" aria-hidden="true">
+                <p class="outcome-quote">“Going from spreadsheet cleaning straight into SQL queries and regression models felt seamless.”</p>
+                <div class="outcome-author"><span class="outcome-badge">DK</span><span>David Kim &middot; Data &amp; ML Path</span></div>
+              </article>
+              <article class="outcome-card" aria-hidden="true">
+                <p class="outcome-quote">“Accessibility habits + UI hierarchy transformed how I design buttons, focus rings, and forms.”</p>
+                <div class="outcome-author"><span class="outcome-badge">AL</span><span>Ananya Rao &middot; Product Design</span></div>
+              </article>
+              <article class="outcome-card" aria-hidden="true">
+                <p class="outcome-quote">“Setting a 30 min/day target and watching my Learning Path percentage climb keeps me consistent.”</p>
+                <div class="outcome-author"><span class="outcome-badge">MJ</span><span>Marcus Jones &middot; Business Track</span></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Parallax Final CTA -->
+        <section class="section-pad">
+          <div class="container-fluid px-3 px-md-4 px-xl-5">
+            <div data-parallax="-0.06">
+              <div class="cta-card" data-reveal="zoom-in">
+                <h2>Ready to Build Your Next Skill?</h2>
+                <p>Jump into the full catalog or pick a step-by-step Learning Path tailored to your career goals.</p>
+                <div class="d-flex justify-content-center flex-wrap gap-3">
+                  <a href="courses.html" class="btn btn-lg btn-white">Browse All Courses</a>
+                  <a href="paths.html" class="btn btn-lg btn-white-outline">Explore Learning Paths</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container-fluid px-3 px-md-4 px-xl-5 d-flex justify-content-between align-items-center flex-wrap gap-3">
+          <div class="footer-brand">
+            <strong>Sense</strong> &mdash; Modern self-paced online learning platform.
+          </div>
+          <div class="footer-links d-flex flex-wrap gap-3">
+            <a href="index.html">Welcome</a>
+            <a href="courses.html">Browse Courses</a>
+            <a href="paths.html">Learning Paths</a>
+            <a href="my-learning.html">My Learning</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="effects.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
