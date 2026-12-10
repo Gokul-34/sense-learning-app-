@@ -9,7 +9,6 @@ const COURSES = [
     bannerClass: "banner-cs",
     level: "Beginner",
     duration: "4 weeks",
-    rating: "4.8",
     summary: "Learn how to build clean web pages from scratch using semantic HTML, CSS layout, and basic JavaScript.",
     description: "In this course, you will learn the core building blocks of the web. You will structure pages with HTML, style layouts with CSS Flexbox and Grid, and add simple interactivity with JavaScript.",
     skills: ["HTML5", "CSS3", "Responsive Design", "JavaScript"],
@@ -28,7 +27,6 @@ const COURSES = [
     bannerClass: "banner-cs",
     level: "Beginner",
     duration: "5 weeks",
-    rating: "4.9",
     summary: "Start programming from zero using Python variables, loops, functions, and simple data structures.",
     description: "Designed for beginners with no prior coding experience, this course covers the basics of writing Python programs to solve everyday problems and work with files.",
     skills: ["Python", "Loops & Functions", "Problem Solving", "File Handling"],
@@ -47,7 +45,6 @@ const COURSES = [
     bannerClass: "banner-ds",
     level: "Beginner",
     duration: "6 weeks",
-    rating: "4.8",
     summary: "Understand how spreadsheets, SQL queries, and clean charts turn raw numbers into clear answers.",
     description: "Explore the data analysis lifecycle: asking good questions, cleaning messy datasets, writing basic SQL queries, and summarizing findings clearly.",
     skills: ["Spreadsheets", "SQL Basics", "Data Cleaning", "Data Storytelling"],
@@ -66,7 +63,6 @@ const COURSES = [
     bannerClass: "banner-ds",
     level: "Intermediate",
     duration: "6 weeks",
-    rating: "4.9",
     summary: "Build intuition for regression, classification, and model evaluation using practical examples.",
     description: "Learn how supervised learning models make predictions from labeled data, how gradient descent works, and how to test whether a model generalizes well.",
     skills: ["Linear Regression", "Classification", "Model Evaluation", "Python"],
@@ -85,7 +81,6 @@ const COURSES = [
     bannerClass: "banner-biz",
     level: "Beginner",
     duration: "4 weeks",
-    rating: "4.7",
     summary: "Plan project timelines, define clear milestones, and keep small teams organized from kickoff to delivery.",
     description: "Discover how to scope projects, manage risks, run concise status check-ins, and compare traditional waterfall planning with agile sprints.",
     skills: ["Planning", "Agile Basics", "Risk Tracking", "Communication"],
@@ -104,7 +99,6 @@ const COURSES = [
     bannerClass: "banner-biz",
     level: "Intermediate",
     duration: "5 weeks",
-    rating: "4.6",
     summary: "Learn how search visibility, clear writing, and simple campaign metrics help products reach people.",
     description: "A practical introduction to understanding audiences, improving search rankings, structuring landing pages, and measuring conversion rates.",
     skills: ["SEO", "Content Writing", "Analytics", "Campaign Planning"],
@@ -123,7 +117,6 @@ const COURSES = [
     bannerClass: "banner-des",
     level: "Beginner",
     duration: "4 weeks",
-    rating: "4.8",
     summary: "Design easy-to-use interfaces with clear hierarchy, readable typography, and simple wireframes.",
     description: "Focus on usability over decoration. Learn how spacing, contrast, alignment, and simple user flows make websites and apps feel effortless.",
     skills: ["Wireframing", "Typography", "Visual Hierarchy", "Usability"],
@@ -142,7 +135,6 @@ const COURSES = [
     bannerClass: "banner-des",
     level: "Intermediate",
     duration: "3 weeks",
-    rating: "4.7",
     summary: "Make web pages usable for everyone with keyboard navigation, readable contrast, and clear labels.",
     description: "Learn practical accessibility habits that improve every site: semantic headings, focus states, form labels, and color-contrast checks.",
     skills: ["Accessibility", "Keyboard Navigation", "Color Contrast", "Forms"],
@@ -327,7 +319,7 @@ function initHomePage() {
               <h3 class="card-title">${escapeHtml(course.title)}</h3>
               <p class="card-summary">${escapeHtml(course.summary)}</p>
               <div class="card-meta">
-                ${escapeHtml(course.level)} &middot; ${escapeHtml(course.duration)} &middot; &#9733; ${escapeHtml(course.rating)}
+                ${escapeHtml(course.level)} &middot; ${escapeHtml(course.duration)}
               </div>
               <div class="card-actions">
                 <a href="course.html?id=${encodeURIComponent(course.id)}" class="btn btn-outline">View Course</a>
@@ -410,8 +402,7 @@ function initCoursePage() {
         <p class="detail-meta">
           Offered by <strong>${escapeHtml(course.provider)}</strong> &middot;
           ${escapeHtml(course.level)} &middot;
-          ${escapeHtml(course.duration)} &middot;
-          &#9733; ${escapeHtml(course.rating)}
+          ${escapeHtml(course.duration)}
         </p>
         <p class="detail-description">${escapeHtml(course.description)}</p>
         <div class="skills-list">
