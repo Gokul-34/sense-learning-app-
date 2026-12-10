@@ -1,251 +1,47 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sense - Ignite Your Learning</title>
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Lenis Smooth Scroll -->
-  <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.20/dist/lenis.css" />
-
+  <title>Sense - Online Learning</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 
 <body data-page="home">
-  <!-- STARTUP "HELLO" WRITE-ON INTRO PRELOADER (From aj portfolio) -->
-  <div id="site-intro-preloader" class="site-intro-preloader" role="presentation">
-    <div class="hello-writer-container">
-      <svg class="hello-svg" viewBox="0 0 440 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="helloGradientDark" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#ffffff" />
-            <stop offset="45%" stop-color="#ff9e2c" />
-            <stop offset="100%" stop-color="#ff2a00" />
-          </linearGradient>
-          <linearGradient id="helloGradientLight" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#180805" />
-            <stop offset="55%" stop-color="#ea580c" />
-            <stop offset="100%" stop-color="#dc2626" />
-          </linearGradient>
-          <filter id="helloGlow" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="3.5" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-        </defs>
-        <path
-          id="hello-stroke-path"
-          class="hello-stroke-path"
-          d="M 35 125 C 50 112, 75 75, 88 28 C 91 16, 98 15, 100 28 C 101 48, 93 90, 83 135 C 88 112, 108 80, 122 80 C 134 80, 140 94, 136 118 C 133 130, 144 133, 158 118 C 168 102, 176 80, 188 80 C 200 80, 203 92, 195 108 C 183 126, 172 133, 187 133 C 202 133, 214 121, 222 104 C 233 76, 252 26, 263 25 C 272 24, 278 37, 271 59 C 260 92, 250 121, 254 133 C 257 137, 268 137, 280 121 C 292 90, 311 26, 322 25 C 331 24, 337 37, 330 59 C 319 92, 309 121, 313 133 C 316 137, 327 137, 340 119 C 350 105, 360 82, 374 82 C 390 82, 400 98, 394 116 C 386 134, 364 134, 356 118 C 349 102, 362 82, 380 82 C 390 82, 402 88, 412 85"
-          stroke="url(#helloGradientDark)"
-          stroke-width="12"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          filter="url(#helloGlow)"
-        />
-      </svg>
-      <div class="hello-ambient-glow"></div>
-      <div class="hello-sub-label">WELCOME TO SENSE</div>
-    </div>
-  </div>
-
-  <!-- TOP GLOWING FIERY SCROLL PROGRESS BAR -->
-  <div class="scroll-progress-bar" id="scroll-progress"></div>
-
-  <!-- FULL-PAGE EMBER CONSTELLATION & MOUSE INTERACTION CANVAS -->
-  <canvas id="galaxy-canvas"></canvas>
-
-  <!-- INTERACTIVE GPU NAVIER-STOKES FIERY FLUID MOUSE TRAIL CANVAS -->
-  <canvas id="hero-fluid-interactive-canvas"></canvas>
-
-  <!-- FULL-WIDTH STICKY NAVBAR -->
   <header class="navbar">
     <div class="container navbar-inner">
-      <a href="index.html" class="brand" id="brand-a">
-        <span class="brand-mark" aria-hidden="true">🔥</span>
-        <span>Sense</span>
-      </a>
+      <a href="index.html" class="brand">Sense</a>
 
       <form id="search-form" class="search-bar">
-        <input type="text" id="search-input" placeholder="What do you want to learn?" aria-label="Search courses" />
+        <input type="text" id="search-input" placeholder="Search courses..." aria-label="Search courses" />
         <button type="submit" class="btn btn-primary">Search</button>
       </form>
 
-      <div class="nav-right">
-        <nav class="nav-links" aria-label="Main navigation">
-          <a href="index.html" class="nav-link active">Browse Courses</a>
-          <a href="paths.html" class="nav-link">Learning Paths</a>
-          <a href="my-learning.html" class="nav-link">
-            My Learning (<span id="enrolled-count">0</span>)
-          </a>
-        </nav>
-
-        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Light/Dark Theme" title="Toggle Dark / Light Theme">
-          <div class="theme-toggle-track">
-            <span class="theme-icon moon-icon" aria-hidden="true">🌙</span>
-            <span class="theme-icon sun-icon" aria-hidden="true">☀️</span>
-            <div class="theme-toggle-thumb"></div>
-          </div>
-        </button>
-      </div>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-link active">Browse Courses</a>
+        <a href="paths.html" class="nav-link">Learning Paths</a>
+        <a href="my-learning.html" class="nav-link">
+          My Learning (<span id="enrolled-count">0</span>)
+        </a>
+      </nav>
     </div>
   </header>
 
-  <main class="full-bleed-main">
-    <!-- FULL-WIDTH FIERY PARALLAX HERO -->
-    <section class="hero-stage" id="hero-parallax">
-      <div class="hero-bg-layers" aria-hidden="true">
-        <div class="hero-flame-orb orb-1" data-parallax-mouse="26" data-parallax-scroll="0.22"></div>
-        <div class="hero-flame-orb orb-2" data-parallax-mouse="-32" data-parallax-scroll="-0.18"></div>
-        <div class="hero-grid-overlay" data-parallax-mouse="12" data-parallax-scroll="0.1"></div>
-      </div>
-
-      <!-- FLOATING 3D PARALLAX COMPANION BADGES & EMBER COINS -->
-      <div class="hero-float-layer" aria-hidden="true">
-        <div class="sp-float-badge sp-badge-1" data-parallax-mouse="38" data-parallax-scroll="0.25">
-          <span class="badge-icon">⚛️</span>
-          <span>Web Dev</span>
-        </div>
-        <div class="sp-float-badge sp-badge-2" data-parallax-mouse="-42" data-parallax-scroll="-0.2">
-          <span class="badge-icon">🧠</span>
-          <span>Machine Learning</span>
-        </div>
-        <div class="sp-float-badge sp-badge-3" data-parallax-mouse="30" data-parallax-scroll="0.3">
-          <span class="badge-icon">📊</span>
-          <span>Data Analytics</span>
-        </div>
-        <div class="sp-float-badge sp-badge-4" data-parallax-mouse="-28" data-parallax-scroll="0.16">
-          <span class="badge-icon">🎨</span>
-          <span>UI / UX Design</span>
-        </div>
-        <div class="sp-float-coin sp-coin-1" data-parallax-mouse="52" data-parallax-scroll="0.35">✦</div>
-        <div class="sp-float-coin sp-coin-2" data-parallax-mouse="-48" data-parallax-scroll="-0.25">🔥</div>
-      </div>
-
-      <div class="container hero-layout">
-        <div class="hero-content" data-parallax-scroll="0.08">
-          <div class="hero-eyebrow">
-            <span class="pulse-dot"></span>
-            <span>SELF-PACED &middot; INTERACTIVE &middot; ZERO FRICTION</span>
-          </div>
-
-          <h1 class="hero-title">
-            <span class="hero-split-line">Learn without</span>
-            <span class="hero-split-line fire-gradient-text">limits</span>
-          </h1>
-
-          <p class="hero-lead">
-            Build practical mastery with self-paced courses in programming, data science, business, and design — crafted to spark momentum from day one.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#catalog" class="btn btn-primary btn-lg">Explore Courses</a>
-            <a href="#featured-3d" class="btn btn-outline btn-lg">3D Course Showcase</a>
-            <a href="paths.html" class="btn btn-ghost btn-lg">Learning Paths &rarr;</a>
-          </div>
-
-          <div class="hero-metrics">
-            <div class="metric-chip">
-              <strong>8</strong>
-              <span>Curated Courses</span>
-            </div>
-            <div class="metric-chip">
-              <strong>3</strong>
-              <span>Skill Paths</span>
-            </div>
-            <div class="metric-chip">
-              <strong id="hero-enrolled-stat">0</strong>
-              <span>Enrolled Now</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="hero-showcase-col">
-          <div class="tilt-card hero-tilt-panel" data-rotate-amplitude="11" data-scale="1.03">
-            <div class="tilt-card-inner">
-              <div class="card hero-spotlight-card">
-                <div class="spotlight-header">
-                  <span class="spotlight-pill">IGNITE TRACK</span>
-                  <span class="spotlight-live">3D TILT + MOUSE GLOW</span>
-                </div>
-                <canvas
-                  class="fuzzy-title fuzzy-hero-badge"
-                  data-text="SENSE"
-                  data-font-size="52"
-                  data-font-family="Space Grotesk, sans-serif"
-                  data-base-intensity="0.16"
-                  data-hover-intensity="0.52"
-                ></canvas>
-                <p class="spotlight-copy">
-                  Hover over cards to feel 3D depth &amp; ember spotlights, swirl liquid fire with your cursor, and drag the 3D carousel below.
-                </p>
-                <div class="spotlight-tags">
-                  <span class="skill-tag">HTML &amp; JS</span>
-                  <span class="skill-tag">Python</span>
-                  <span class="skill-tag">ML Basics</span>
-                  <span class="skill-tag">UI / UX</span>
-                </div>
-                <a href="my-learning.html" class="btn btn-primary spotlight-cta">Open My Learning &rarr;</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+  <main class="container page-body">
+    <section class="page-header">
+      <h1>Browse Courses</h1>
+      <p>Simple self-paced courses in programming, data science, business, and design.</p>
     </section>
 
-    <!-- FULL-WIDTH 3D CYLINDRICAL PAN SHOWCASE (From aj portfolio) -->
-    <section class="pan-section" id="featured-3d">
-      <div class="container pan-title-container">
-        <span class="section-kicker">DRAG &middot; SWIPE &middot; HOVER TO INSPECT IN 3D</span>
-        <h2 class="about-title pan-section-title">
-          <canvas
-            class="fuzzy-title"
-            data-text="FEATURED COURSES"
-            data-font-size="56"
-            data-font-family="Space Grotesk, sans-serif"
-            data-base-intensity="0.14"
-            data-hover-intensity="0.48"
-          ></canvas>
-        </h2>
-      </div>
-
-      <div class="pan-viewport">
-        <div class="pan-bg-layer">
-          <div class="pan-sky-art"></div>
-          <div class="pan-mountains-art"></div>
-        </div>
-
-        <div class="pan-stage">
-          <div class="pan-track" id="pan-track"></div>
-        </div>
-
-        <div class="pan-hint-bar">Move cursor to pan 3D arc &middot; Drag to spin &middot; Click any card to start</div>
-      </div>
-    </section>
-
-    <!-- FULL-WIDTH COURSE CATALOG -->
-    <section id="catalog" class="container page-body catalog-section">
+    <section id="catalog" class="catalog-section">
       <div class="catalog-top">
-        <div>
-          <span class="section-kicker">FULL CATALOG</span>
-          <h2 class="section-heading">
-            <canvas
-              class="fuzzy-title fuzzy-title-left"
-              data-text="EXPLORE COURSES"
-              data-font-size="44"
-              data-font-family="Space Grotesk, sans-serif"
-              data-base-intensity="0.12"
-              data-hover-intensity="0.45"
-            ></canvas>
-          </h2>
+        <div id="category-filters" class="category-pills">
+          <button type="button" class="pill active" data-category="All">All</button>
+          <button type="button" class="pill" data-category="Computer Science">Computer Science</button>
+          <button type="button" class="pill" data-category="Data Science">Data Science</button>
+          <button type="button" class="pill" data-category="Business">Business</button>
+          <button type="button" class="pill" data-category="Design">Design</button>
         </div>
 
         <div class="filter-controls">
@@ -258,34 +54,16 @@
         </div>
       </div>
 
-      <div id="category-filters" class="category-pills">
-        <button type="button" class="pill active" data-category="All">All</button>
-        <button type="button" class="pill" data-category="Computer Science">Computer Science</button>
-        <button type="button" class="pill" data-category="Data Science">Data Science</button>
-        <button type="button" class="pill" data-category="Business">Business</button>
-        <button type="button" class="pill" data-category="Design">Design</button>
-      </div>
-
       <p id="results-count" class="results-count"></p>
 
       <div id="course-grid" class="course-grid"></div>
     </section>
   </main>
 
-  <!-- BOTTOM-LEFT FLOATING SCROLL TO BOTTOM / TOP BUTTON -->
-  <button id="scroll-to-bottom" class="scroll-to-bottom-btn" aria-label="Scroll to Bottom" title="Scroll page">
-    <span class="scroll-arrow-circle">
-      <span class="scroll-arrow-icon">&darr;</span>
-    </span>
-    <span class="scroll-arrow-label">Bottom</span>
-  </button>
-
-  <!-- FULL-WIDTH FIERY FOOTER (From aj portfolio) -->
   <footer class="site-footer">
     <div class="container site-footer-inner">
       <div class="footer-brand">
-        <span class="brand-mark">🔥</span>
-        <strong>Sense</strong> &mdash; Simple, fiery self-paced online learning.
+        <strong>Sense</strong> &mdash; Simple self-paced online learning.
       </div>
       <div class="footer-links">
         <a href="index.html">Browse Courses</a>
@@ -293,38 +71,8 @@
         <a href="my-learning.html">My Learning</a>
       </div>
     </div>
-    <div class="footer-fire" aria-hidden="true">
-      <div class="fire-clip">
-        <div class="flames" id="footer-flames"></div>
-      </div>
-    </div>
   </footer>
 
-  <!-- SVG FILTER FOR GOOEY FIRE BLOB -->
-  <svg class="svg-filters-hidden" aria-hidden="true">
-    <defs>
-      <filter id="fire-blob">
-        <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur"></feGaussianBlur>
-        <feColorMatrix in="blur" mode="matrix"
-          values="1 0 0 0 0
-                  0 1 0 0 0
-                  0 0 1 0 0
-                  0 0 0 20 -10" result="blob"></feColorMatrix>
-      </filter>
-    </defs>
-  </svg>
-
-  <!-- CUSTOM CONCENTRIC CURSOR -->
-  <div class="custom-cursor-dot"></div>
-  <div class="custom-cursor-ring"></div>
-
-  <!-- Animation & Smooth Scroll Libraries -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
-  <script src="effects.js"></script>
   <script src="app.js"></script>
 </body>
 

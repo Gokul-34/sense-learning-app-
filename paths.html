@@ -1,88 +1,46 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Learning Paths - Sense</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.20/dist/lenis.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body data-page="paths">
-  <div class="scroll-progress-bar" id="scroll-progress"></div>
-  <canvas id="galaxy-canvas"></canvas>
-  <canvas id="hero-fluid-interactive-canvas"></canvas>
 
+<body data-page="paths">
   <header class="navbar">
     <div class="container navbar-inner">
-      <a href="index.html" class="brand" id="brand-a">
-        <span class="brand-mark" aria-hidden="true">🔥</span>
-        <span>Sense</span>
-      </a>
+      <a href="index.html" class="brand">Sense</a>
 
       <form id="search-form" class="search-bar">
-        <input
-          type="text"
-          id="search-input"
-          placeholder="What do you want to learn?"
-          aria-label="Search courses"
-        />
+        <input type="text" id="search-input" placeholder="Search courses..." aria-label="Search courses" />
         <button type="submit" class="btn btn-primary">Search</button>
       </form>
 
-      <div class="nav-right">
-        <nav class="nav-links" aria-label="Main navigation">
-          <a href="index.html" class="nav-link">Browse Courses</a>
-          <a href="paths.html" class="nav-link active">Learning Paths</a>
-          <a href="my-learning.html" class="nav-link">
-            My Learning (<span id="enrolled-count">0</span>)
-          </a>
-        </nav>
-
-        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Light/Dark Theme" title="Toggle Dark / Light Theme">
-          <div class="theme-toggle-track">
-            <span class="theme-icon moon-icon" aria-hidden="true">🌙</span>
-            <span class="theme-icon sun-icon" aria-hidden="true">☀️</span>
-            <div class="theme-toggle-thumb"></div>
-          </div>
-        </button>
-      </div>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Browse Courses</a>
+        <a href="paths.html" class="nav-link active">Learning Paths</a>
+        <a href="my-learning.html" class="nav-link">
+          My Learning (<span id="enrolled-count">0</span>)
+        </a>
+      </nav>
     </div>
   </header>
 
-  <main class="container page-body full-page-main">
-    <section class="page-header page-hero-band">
-      <span class="section-kicker">STRUCTURED ROADMAPS</span>
-      <h1>
-        <canvas
-          class="fuzzy-title fuzzy-title-left"
-          data-text="LEARNING PATHS"
-          data-font-size="48"
-          data-font-family="Space Grotesk, sans-serif"
-          data-base-intensity="0.14"
-          data-hover-intensity="0.46"
-        ></canvas>
-      </h1>
+  <main class="container page-body">
+    <section class="page-header">
+      <h1>Learning Paths</h1>
       <p>Follow a step-by-step sequence of courses to build a complete skill set.</p>
     </section>
 
     <div id="paths-list" class="paths-grid"></div>
   </main>
 
-  <button id="scroll-to-bottom" class="scroll-to-bottom-btn" aria-label="Scroll to Bottom" title="Scroll page">
-    <span class="scroll-arrow-circle">
-      <span class="scroll-arrow-icon">&darr;</span>
-    </span>
-    <span class="scroll-arrow-label">Bottom</span>
-  </button>
-
   <footer class="site-footer">
     <div class="container site-footer-inner">
       <div class="footer-brand">
-        <span class="brand-mark">🔥</span>
-        <strong>Sense</strong> &mdash; Simple, fiery self-paced online learning.
+        <strong>Sense</strong> &mdash; Simple self-paced online learning.
       </div>
       <div class="footer-links">
         <a href="index.html">Browse Courses</a>
@@ -90,35 +48,9 @@
         <a href="my-learning.html">My Learning</a>
       </div>
     </div>
-    <div class="footer-fire" aria-hidden="true">
-      <div class="fire-clip">
-        <div class="flames" id="footer-flames"></div>
-      </div>
-    </div>
   </footer>
 
-  <svg class="svg-filters-hidden" aria-hidden="true">
-    <defs>
-      <filter id="fire-blob">
-        <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur"></feGaussianBlur>
-        <feColorMatrix in="blur" mode="matrix"
-          values="1 0 0 0 0
-                  0 1 0 0 0
-                  0 0 1 0 0
-                  0 0 0 20 -10" result="blob"></feColorMatrix>
-      </filter>
-    </defs>
-  </svg>
-
-  <div class="custom-cursor-dot"></div>
-  <div class="custom-cursor-ring"></div>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
-  <script src="effects.js"></script>
   <script src="app.js"></script>
 </body>
+
 </html>

@@ -234,10 +234,6 @@ function updateEnrolledBadge() {
   if (el) {
     el.textContent = count;
   }
-  const heroStat = document.getElementById("hero-enrolled-stat");
-  if (heroStat) {
-    heroStat.textContent = count;
-  }
 }
 
 function setupNavbarSearch(onSearchHome) {
@@ -252,7 +248,7 @@ function setupNavbarSearch(onSearchHome) {
     if (page === "home" && onSearchHome) {
       onSearchHome(query);
       const catalog = document.getElementById("catalog");
-      if (catalog) catalog.scrollIntoView({ behavior: "smooth" });
+      if (catalog) catalog.scrollIntoView();
     } else {
       const target = query ? `index.html?q=${encodeURIComponent(query)}` : "index.html";
       window.location.href = target;
@@ -260,56 +256,7 @@ function setupNavbarSearch(onSearchHome) {
   });
 }
 
-function renderFeaturedPanCarousel() {
-  const panTrack = document.getElementById("pan-track");
-  if (!panTrack) return;
-
-  // Build balanced 2-row curved carousel cards from courses + learning paths
-  const items = [
-    ...COURSES.map((c) => ({
-      tag: `${c.category} · ${c.level}`,
-      title: c.title,
-      desc: `${c.provider} · ${c.duration} · ★ ${c.rating}`,
-      href: `course.html?id=${encodeURIComponent(c.id)}`
-    })),
-    ...LEARNING_PATHS.map((p) => ({
-      tag: `Path · ${p.tag}`,
-      title: p.title,
-      desc: p.summary,
-      href: "paths.html"
-    })),
-    {
-      tag: "Dashboard",
-      title: "My Learning Progress",
-      desc: "Track enrolled courses and completed lessons in real time.",
-      href: "my-learning.html"
-    }
-  ];
-
-  panTrack.innerHTML = items
-    .map((item, idx) => {
-      const isTop = idx % 2 === 0;
-      const tagHtml = `<div class="pan-tag">${escapeHtml(item.tag)}</div>`;
-      const btnHtml = `<a href="${escapeHtml(item.href)}" class="pan-btn">OPEN &#8599;</a>`;
-      return `
-        <div class="pan-card ${isTop ? "pan-card--top" : "pan-card--bottom"}">
-          ${isTop ? tagHtml : ""}
-          <h3 class="pan-title">${escapeHtml(item.title)}</h3>
-          <p class="pan-desc">${escapeHtml(item.desc)}</p>
-          ${isTop ? btnHtml : `${btnHtml}${tagHtml}`}
-        </div>
-      `;
-    })
-    .join("");
-
-  if (window.SenseEffects && window.SenseEffects.initPanCarousel) {
-    window.SenseEffects.initPanCarousel();
-  }
-}
-
 function initHomePage() {
-  renderFeaturedPanCarousel();
-
   const grid = document.getElementById("course-grid");
   const countEl = document.getElementById("results-count");
   const pillsContainer = document.getElementById("category-filters");
@@ -372,40 +319,32 @@ function initHomePage() {
       .map((course) => {
         const enrolled = isEnrolled(course.id);
         return `
-          <div class="tilt-card" data-rotate-amplitude="8" data-scale="1.02">
-            <div class="tilt-card-inner">
-              <article class="course-card">
-                <div class="card-banner ${escapeHtml(course.bannerClass)}">
-                  ${escapeHtml(course.category)}
-                </div>
-                <div class="card-body">
-                  <div class="card-provider">${escapeHtml(course.provider)}</div>
-                  <h3 class="card-title">${escapeHtml(course.title)}</h3>
-                  <p class="card-summary">${escapeHtml(course.summary)}</p>
-                  <div class="card-meta">
-                    ${escapeHtml(course.level)} &middot; ${escapeHtml(course.duration)} &middot; &#9733; ${escapeHtml(course.rating)}
-                  </div>
-                  <div class="card-actions">
-                    <a href="course.html?id=${encodeURIComponent(course.id)}" class="btn btn-outline">View Course</a>
-                    <button
-                      type="button"
-                      class="btn ${enrolled ? "btn-enrolled" : "btn-primary"}"
-                      data-enroll-id="${escapeHtml(course.id)}"
-                    >
-                      ${enrolled ? "Enrolled" : "Enroll"}
-                    </button>
-                  </div>
-                </div>
-              </article>
+          <article class="course-card">
+            <div class="card-banner">
+              ${escapeHtml(course.category)}
             </div>
-          </div>
+            <div class="card-body">
+              <div class="card-provider">${escapeHtml(course.provider)}</div>
+              <h3 class="card-title">${escapeHtml(course.title)}</h3>
+              <p class="card-summary">${escapeHtml(course.summary)}</p>
+              <div class="card-meta">
+                ${escapeHtml(course.level)} &middot; ${escapeHtml(course.duration)} &middot; &#9733; ${escapeHtml(course.rating)}
+              </div>
+              <div class="card-actions">
+                <a href="course.html?id=${encodeURIComponent(course.id)}" class="btn btn-outline">View Course</a>
+                <button
+                  type="button"
+                  class="btn ${enrolled ? "btn-enrolled" : "btn-primary"}"
+                  data-enroll-id="${escapeHtml(course.id)}"
+                >
+                  ${enrolled ? "Enrolled" : "Enroll"}
+                </button>
+              </div>
+            </div>
+          </article>
         `;
       })
       .join("");
-
-    if (window.SenseEffects) {
-      window.SenseEffects.initTiltCards(grid);
-    }
   }
 
   if (pillsContainer) {
@@ -516,10 +455,6 @@ function initCoursePage() {
       </div>
     `;
 
-    if (window.SenseEffects) {
-      window.SenseEffects.initTiltCards(container);
-    }
-
     const enrollBtn = document.getElementById("detail-enroll-btn");
     if (enrollBtn) {
       enrollBtn.addEventListener("click", () => {
@@ -601,10 +536,6 @@ function initMyLearningPage() {
         renderMyLearning();
       });
     });
-
-    if (window.SenseEffects) {
-      window.SenseEffects.initTiltCards(listEl);
-    }
   }
 
   renderMyLearning();
@@ -663,24 +594,16 @@ function initPathsPage() {
       .join("");
 
     return `
-      <div class="tilt-card" data-rotate-amplitude="6" data-scale="1.015">
-        <div class="tilt-card-inner">
-          <article class="path-card">
-            <div class="card-banner ${escapeHtml(path.bannerClass)}">${escapeHtml(path.tag)}</div>
-            <div class="path-body">
-              <h2>${escapeHtml(path.title)}</h2>
-              <p class="path-summary">${escapeHtml(path.summary)}</p>
-              <ul class="path-steps">${stepsHtml}</ul>
-            </div>
-          </article>
+      <article class="path-card">
+        <div class="card-banner">${escapeHtml(path.tag)}</div>
+        <div class="path-body">
+          <h2>${escapeHtml(path.title)}</h2>
+          <p class="path-summary">${escapeHtml(path.summary)}</p>
+          <ul class="path-steps">${stepsHtml}</ul>
         </div>
-      </div>
+      </article>
     `;
   }).join("");
-
-  if (window.SenseEffects) {
-    window.SenseEffects.initTiltCards(listEl);
-  }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
