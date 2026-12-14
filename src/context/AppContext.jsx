@@ -32,9 +32,18 @@ export function resolveRoute(href) {
 }
 
 function getInitialRoute() {
-  if (typeof window === "undefined") return resolveRoute("index.html");
+  if (typeof window === "undefined") return resolveRoute("my-learning.html");
   const file = window.location.pathname.split("/").pop() || "index.html";
   const search = window.location.search || "";
+  if (file.toLowerCase() === "index.html") {
+    const targetUrl = search ? `my-learning.html${search}` : "my-learning.html";
+    try {
+      window.history.replaceState({ url: targetUrl }, "", targetUrl);
+    } catch {
+      // Ignore in restricted file contexts
+    }
+    return resolveRoute(targetUrl);
+  }
   return resolveRoute(`${file}${search}`);
 }
 
