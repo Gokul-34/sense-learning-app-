@@ -9,6 +9,7 @@ import CoursesPage from "./pages/CoursesPage";
 import PathsPage from "./pages/PathsPage";
 import CourseDetailPage from "./pages/CourseDetailPage";
 import MyLearningPage from "./pages/MyLearningPage";
+import AiStudioPage from "./pages/AiStudioPage";
 
 function AppShell() {
   const { route, pageLeaving, sidebarCollapsed, sidebarMobileOpen } = useApp();
@@ -26,6 +27,7 @@ function AppShell() {
     if (route.page === "paths") return <PathsPage />;
     if (route.page === "course") return <CourseDetailPage />;
     if (route.page === "my-learning") return <MyLearningPage />;
+    if (route.page === "ai-studio") return <AiStudioPage />;
     return <WelcomePage />;
   };
 

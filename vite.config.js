@@ -19,7 +19,8 @@ export default defineConfig({
         courses: resolve(__dirname, "courses.html"),
         paths: resolve(__dirname, "paths.html"),
         course: resolve(__dirname, "course.html"),
-        myLearning: resolve(__dirname, "my-learning.html")
+        myLearning: resolve(__dirname, "my-learning.html"),
+        aiStudio: resolve(__dirname, "ai-studio.html")
       }
     }
   }

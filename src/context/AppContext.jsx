@@ -22,6 +22,7 @@ export function resolveRoute(href) {
   else if (file === "paths.html") page = "paths";
   else if (file === "course.html") page = "course";
   else if (file === "my-learning.html") page = "my-learning";
+  else if (file === "ai-studio.html") page = "ai-studio";
 
   return {
     page,
@@ -181,6 +182,7 @@ export function AppProvider({ children }) {
     else if (route.page === "courses") document.title = "Browse Courses - Sense";
     else if (route.page === "paths") document.title = "Learning Paths - Sense";
     else if (route.page === "my-learning") document.title = "My Learning - Sense";
+    else if (route.page === "ai-studio") document.title = "AI Studio - Sense";
   }, [route]);
 
   const showToast = useCallback((message, type = "info") => {
