@@ -1,0 +1,19 @@
+{
+  "name": "ai-fullstack-backend",
+  "version": "1.0.0",
+  "description": "Simple Node + Express backend for AI teaching demos",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@google/genai": "^3.9.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "openai": "^4.67.3"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
