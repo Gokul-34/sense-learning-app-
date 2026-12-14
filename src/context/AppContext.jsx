@@ -14,7 +14,8 @@ function safeParse(key, fallback) {
 
 export function resolveRoute(href) {
   const cleanHref = String(href || "index.html");
-  const [rawPath, rawSearch = ""] = cleanHref.split("?");
+  const [withoutHash] = cleanHref.split("#");
+  const [rawPath, rawSearch = ""] = withoutHash.split("?");
   const file = rawPath.split("/").pop().toLowerCase() || "index.html";
 
   let page = "welcome";
@@ -27,25 +28,27 @@ export function resolveRoute(href) {
   return {
     page,
     file,
-    params: new URLSearchParams(rawSearch.split("#")[0]),
+    params: new URLSearchParams(rawSearch),
     url: rawSearch ? `${file}?${rawSearch}` : file
   };
 }
 
 function getInitialRoute() {
-  if (typeof window === "undefined") return resolveRoute("my-learning.html");
-  const file = window.location.pathname.split("/").pop() || "index.html";
+  if (typeof window === "undefined") return resolveRoute("index.html");
+  const pathname = window.location.pathname || "/";
+  const rawFile = pathname.split("/").pop();
   const search = window.location.search || "";
-  if (file.toLowerCase() === "index.html") {
-    const targetUrl = search ? `my-learning.html${search}` : "my-learning.html";
+  const hash = window.location.hash || "";
+  if (!rawFile) {
+    const targetUrl = search ? `index.html${search}` : "index.html";
     try {
-      window.history.replaceState({ url: targetUrl }, "", targetUrl);
+      window.history.replaceState({ url: targetUrl }, "", `${targetUrl}${hash}`);
     } catch {
       // Ignore in restricted file contexts
     }
     return resolveRoute(targetUrl);
   }
-  return resolveRoute(`${file}${search}`);
+  return resolveRoute(`${rawFile}${search}`);
 }
 
 export function AppProvider({ children }) {
@@ -84,6 +87,7 @@ export function AppProvider({ children }) {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [sidebarMobileOpen, setSidebarMobileOpen] = useState(false);
   const [profileModalOpen, setProfileModalOpen] = useState(false);
+  const [aiChatOpen, setAiChatOpen] = useState(false);
 
   const [route, setRoute] = useState(getInitialRoute);
   const [pageLeaving, setPageLeaving] = useState(false);
@@ -436,6 +440,7 @@ export function AppProvider({ children }) {
       if (e.key === "Escape") {
         setSidebarMobileOpen(false);
         setProfileModalOpen(false);
+        setAiChatOpen(false);
       }
       if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) {
         const input = document.getElementById("search-input");
@@ -499,6 +504,8 @@ export function AppProvider({ children }) {
     setSidebarMobileOpen,
     profileModalOpen,
     setProfileModalOpen,
+    aiChatOpen,
+    setAiChatOpen,
     route,
     pageLeaving,
     navigateTo,

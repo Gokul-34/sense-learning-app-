@@ -23,8 +23,6 @@ export default function Sidebar() {
       ? "paths"
       : route.page === "my-learning"
       ? "my-learning"
-      : route.page === "ai-studio"
-      ? "ai-studio"
       : "welcome";
 
   const handleLinkClick = (e, href) => {
@@ -119,20 +117,6 @@ export default function Sidebar() {
             <span id="enrolled-count" className={`nav-badge ${badgeBump ? "bump" : ""}`}>
               {enrolledIds.length}
             </span>
-          </a>
-
-          <a
-            href="ai-studio.html"
-            className={`sidebar-link ${activeNavKey === "ai-studio" ? "active" : ""}`}
-            style={{ "--nav-i": 4 }}
-            onClick={(e) => handleLinkClick(e, "ai-studio.html")}
-          >
-            <span className="sidebar-link-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z" />
-              </svg>
-            </span>
-            <span className="sidebar-link-text">AI Studio</span>
           </a>
         </nav>
 

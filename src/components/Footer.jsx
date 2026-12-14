@@ -28,9 +28,6 @@ export default function Footer() {
           <a href="my-learning.html" onClick={(e) => handleLink(e, "my-learning.html")}>
             My Learning
           </a>
-          <a href="ai-studio.html" onClick={(e) => handleLink(e, "ai-studio.html")}>
-            AI Studio
-          </a>
         </div>
       </div>
     </footer>

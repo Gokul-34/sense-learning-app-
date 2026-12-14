@@ -4,6 +4,7 @@ import Navbar from "./components/Navbar";
 import Sidebar from "./components/Sidebar";
 import ProfileModal from "./components/ProfileModal";
 import ToastContainer from "./components/ToastContainer";
+import AiStudioWidget from "./components/AiStudioWidget";
 import WelcomePage from "./pages/WelcomePage";
 import CoursesPage from "./pages/CoursesPage";
 import PathsPage from "./pages/PathsPage";
@@ -40,6 +41,7 @@ function AppShell() {
       </div>
       <ProfileModal />
       <ToastContainer />
+      <AiStudioWidget />
     </>
   );
 }
