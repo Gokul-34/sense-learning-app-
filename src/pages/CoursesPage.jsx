@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useApp } from "../context/AppContext";
-import { COURSES } from "../data/courses";
 import { useMotionEngine } from "../hooks/useMotionEngine";
 import CourseCard from "../components/CourseCard";
 import Footer from "../components/Footer";
@@ -13,7 +12,7 @@ function parseWeeks(str) {
 }
 
 export default function CoursesPage() {
-  const { route, navigateTo, searchInput, setSearchInput } = useApp();
+  const { courses, route, navigateTo, searchInput, setSearchInput } = useApp();
 
   const [activeCategory, setActiveCategory] = useState(() => route.params.get("category") || "All");
   const [activeLevel, setActiveLevel] = useState("All");
@@ -26,7 +25,7 @@ export default function CoursesPage() {
 
   const filteredCourses = useMemo(() => {
     const q = searchInput.trim().toLowerCase();
-    let list = COURSES.filter((course) => {
+    let list = courses.filter((course) => {
       const matchesCat = activeCategory === "All" || course.category === activeCategory;
       const matchesLevel = activeLevel === "All" || course.level === activeLevel;
       const matchesQuery =
@@ -47,7 +46,7 @@ export default function CoursesPage() {
       list = [...list].sort((a, b) => a.title.localeCompare(b.title));
     }
     return list;
-  }, [activeCategory, activeLevel, activeSort, searchInput]);
+  }, [courses, activeCategory, activeLevel, activeSort, searchInput]);
 
   useMotionEngine([activeCategory, activeLevel, activeSort, searchInput]);
 

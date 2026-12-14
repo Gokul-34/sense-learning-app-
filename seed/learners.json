@@ -1,0 +1,15 @@
+[
+  {
+    "name": "Ajay Kumar",
+    "role": "Lifelong Learner",
+    "email": "ajay@sense.edu",
+    "avatarGradient": "linear-gradient(135deg, #2563eb, #7c3aed)",
+    "dailyGoal": "30 min/day",
+    "focusTrack": "All",
+    "signedIn": true,
+    "theme": "light",
+    "enrolledIds": [],
+    "progressMap": {},
+    "activityLog": []
+  }
+]

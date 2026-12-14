@@ -1,13 +1,12 @@
 import React from "react";
 import { useApp } from "../context/AppContext";
-import { COURSES, LEARNING_PATHS } from "../data/courses";
 import { useMotionEngine } from "../hooks/useMotionEngine";
 import Footer from "../components/Footer";
 
 export default function PathsPage() {
-  const { isEnrolled, getCompletedLessons, navigateTo } = useApp();
+  const { courses, learningPaths, isEnrolled, getCompletedLessons, navigateTo } = useApp();
 
-  useMotionEngine([]);
+  useMotionEngine([learningPaths.length, courses.length]);
 
   const handleLink = (e, href) => {
     e.preventDefault();
@@ -46,9 +45,9 @@ export default function PathsPage() {
 
       <main className="container-fluid px-3 px-md-4 px-xl-5 page-body">
         <div id="paths-list" className="row g-4">
-          {LEARNING_PATHS.map((path, pIdx) => {
+          {learningPaths.map((path, pIdx) => {
             const pathCourses = path.courseIds
-              .map((cid) => COURSES.find((c) => c.id === cid))
+              .map((cid) => courses.find((c) => c.id === cid))
               .filter(Boolean);
 
             let totalLessons = 0;

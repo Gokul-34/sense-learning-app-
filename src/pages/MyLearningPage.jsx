@@ -1,15 +1,14 @@
 import React, { useState } from "react";
 import { useApp } from "../context/AppContext";
-import { COURSES } from "../data/courses";
 import { useMotionEngine } from "../hooks/useMotionEngine";
 import CourseCard from "../components/CourseCard";
 import Footer from "../components/Footer";
 
 export default function MyLearningPage() {
-  const { enrolledIds, getCompletedLessons, toggleEnroll, navigateTo } = useApp();
+  const { courses, enrolledIds, getCompletedLessons, toggleEnroll, navigateTo } = useApp();
   const [activeTab, setActiveTab] = useState("all");
 
-  const enrolledCourses = COURSES.filter((c) => enrolledIds.includes(c.id));
+  const enrolledCourses = courses.filter((c) => enrolledIds.includes(c.id));
 
   let totalLessonsDone = 0;
   let completedCoursesCount = 0;
@@ -35,7 +34,7 @@ export default function MyLearningPage() {
     return true;
   });
 
-  const recommended = COURSES.filter((c) => !enrolledIds.includes(c.id)).slice(0, 3);
+  const recommended = courses.filter((c) => !enrolledIds.includes(c.id)).slice(0, 3);
 
   useMotionEngine([activeTab, enrolledIds.length]);
 

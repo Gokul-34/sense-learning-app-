@@ -1,14 +1,13 @@
 import React from "react";
 import { useApp } from "../context/AppContext";
-import { COURSES } from "../data/courses";
 import { useMotionEngine } from "../hooks/useMotionEngine";
 import CourseCard from "../components/CourseCard";
 import Footer from "../components/Footer";
 
 export default function WelcomePage() {
-  const { profile, enrolledIds, getCompletedLessons, navigateTo } = useApp();
+  const { courses, profile, enrolledIds, getCompletedLessons, navigateTo } = useApp();
 
-  useMotionEngine([enrolledIds.length]);
+  useMotionEngine([enrolledIds.length, courses.length]);
 
   const firstName = profile.signedIn ? String(profile.name).split(" ")[0] : "Guest";
   const eyebrowText =
@@ -17,16 +16,16 @@ export default function WelcomePage() {
       : `Welcome, ${firstName} — Self-paced mastery starts here`;
 
   const activeCourse =
-    (enrolledIds.length > 0 && COURSES.find((c) => c.id === enrolledIds[0])) || COURSES[0];
+    (enrolledIds.length > 0 && courses.find((c) => c.id === enrolledIds[0])) || courses[0];
   const completed = getCompletedLessons(activeCourse.id);
   const total = activeCourse.lessons.length;
   const pct = total > 0 ? Math.round((completed.length / total) * 100) : 50;
 
   const featuredIds = ["html-css-basics", "machine-learning-intro", "ui-ux-design"];
-  const featured = featuredIds.map((id) => COURSES.find((c) => c.id === id)).filter(Boolean);
+  const featured = featuredIds.map((id) => courses.find((c) => c.id === id)).filter(Boolean);
 
   const countByCat = (cat) => {
-    const count = COURSES.filter((c) => c.category === cat).length;
+    const count = courses.filter((c) => c.category === cat).length;
     return `${count} course${count === 1 ? "" : "s"}`;
   };
 

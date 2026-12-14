@@ -1,15 +1,14 @@
 import React, { useEffect } from "react";
 import { useApp } from "../context/AppContext";
-import { COURSES } from "../data/courses";
 import { useMotionEngine } from "../hooks/useMotionEngine";
 import CourseCard from "../components/CourseCard";
 import Footer from "../components/Footer";
 
 export default function CourseDetailPage() {
-  const { route, isEnrolled, getCompletedLessons, toggleEnroll, toggleLessonDone, navigateTo } = useApp();
+  const { courses, route, isEnrolled, getCompletedLessons, toggleEnroll, toggleLessonDone, navigateTo } = useApp();
 
   const courseId = route.params.get("id");
-  const course = COURSES.find((c) => c.id === courseId) || COURSES[0];
+  const course = courses.find((c) => c.id === courseId) || courses[0];
 
   useEffect(() => {
     document.title = `${course.title} - Sense`;
@@ -26,7 +25,7 @@ export default function CourseDetailPage() {
   const circumference = 2 * Math.PI * radius;
   const offset = circumference - (pct / 100) * circumference;
 
-  const related = COURSES.filter((c) => c.id !== course.id && c.category === course.category).slice(0, 2);
+  const related = courses.filter((c) => c.id !== course.id && c.category === course.category).slice(0, 2);
   const nextIdx = course.lessons.findIndex((_, i) => !completed.includes(i));
 
   const handleLink = (e, href) => {

@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
-import { COURSES, DEFAULT_PROFILE, STORAGE_KEYS } from "../data/courses";
+import { COURSES, DEFAULT_PROFILE, LEARNING_PATHS, STORAGE_KEYS } from "../data/courses";
 
 const AppContext = createContext(null);
 
@@ -39,6 +39,10 @@ function getInitialRoute() {
 }
 
 export function AppProvider({ children }) {
+  const [courses, setCourses] = useState(COURSES);
+  const [learningPaths, setLearningPaths] = useState(LEARNING_PATHS);
+  const [apiConnected, setApiConnected] = useState(false);
+
   const [theme, setThemeState] = useState(() => {
     const saved = typeof localStorage !== "undefined" ? localStorage.getItem(STORAGE_KEYS.THEME) : null;
     return saved === "dark" ? "dark" : "light";
@@ -75,6 +79,78 @@ export function AppProvider({ children }) {
   const [pageLeaving, setPageLeaving] = useState(false);
   const [searchInput, setSearchInput] = useState(() => route.params.get("q") || "");
   const transitionTimerRef = useRef(null);
+
+  // Load courses, paths, and learner state from Express + MongoDB
+  useEffect(() => {
+    let active = true;
+
+    async function hydrateFromApi() {
+      try {
+        const [coursesRes, pathsRes, learnerRes] = await Promise.all([
+          fetch("/api/courses"),
+          fetch("/api/paths"),
+          fetch("/api/learner")
+        ]);
+
+        if (!active) return;
+
+        if (coursesRes.ok) {
+          const coursesData = await coursesRes.json();
+          if (Array.isArray(coursesData) && coursesData.length > 0) {
+            setCourses(coursesData);
+          }
+        }
+
+        if (pathsRes.ok) {
+          const pathsData = await pathsRes.json();
+          if (Array.isArray(pathsData) && pathsData.length > 0) {
+            setLearningPaths(pathsData);
+          }
+        }
+
+        if (learnerRes.ok) {
+          const learner = await learnerRes.json();
+          if (learner && typeof learner === "object") {
+            const nextProfile = {
+              name: learner.name ?? DEFAULT_PROFILE.name,
+              role: learner.role ?? DEFAULT_PROFILE.role,
+              email: learner.email ?? DEFAULT_PROFILE.email,
+              avatarGradient: learner.avatarGradient ?? DEFAULT_PROFILE.avatarGradient,
+              dailyGoal: learner.dailyGoal ?? DEFAULT_PROFILE.dailyGoal,
+              focusTrack: learner.focusTrack ?? DEFAULT_PROFILE.focusTrack,
+              signedIn: learner.signedIn ?? DEFAULT_PROFILE.signedIn
+            };
+            setProfileState(nextProfile);
+            localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(nextProfile));
+
+            if (learner.theme === "dark" || learner.theme === "light") {
+              setThemeState(learner.theme);
+            }
+            if (Array.isArray(learner.enrolledIds)) {
+              setEnrolledIds(learner.enrolledIds);
+              localStorage.setItem(STORAGE_KEYS.ENROLLED, JSON.stringify(learner.enrolledIds));
+            }
+            if (learner.progressMap && typeof learner.progressMap === "object") {
+              setProgressMap(learner.progressMap);
+              localStorage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify(learner.progressMap));
+            }
+            if (Array.isArray(learner.activityLog)) {
+              setActivityLog(learner.activityLog);
+              localStorage.setItem(STORAGE_KEYS.ACTIVITY, JSON.stringify(learner.activityLog));
+            }
+            setApiConnected(true);
+          }
+        }
+      } catch {
+        // Keep local fallback state if API server is not running yet
+      }
+    }
+
+    hydrateFromApi();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Sync light/dark theme attribute on documentElement
   useEffect(() => {
@@ -124,10 +200,22 @@ export function AppProvider({ children }) {
       localStorage.setItem(STORAGE_KEYS.ACTIVITY, JSON.stringify(next));
       return next;
     });
+
+    fetch("/api/learner/profile", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ activityText: text })
+    }).catch(() => {});
   }, []);
 
   const applyTheme = useCallback((nextTheme) => {
-    setThemeState(nextTheme === "dark" ? "dark" : "light");
+    const mode = nextTheme === "dark" ? "dark" : "light";
+    setThemeState(mode);
+    fetch("/api/learner/profile", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ theme: mode })
+    }).catch(() => {});
   }, []);
 
   const saveProfile = useCallback((updates) => {
@@ -136,6 +224,12 @@ export function AppProvider({ children }) {
       localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(next));
       return next;
     });
+
+    fetch("/api/learner/profile", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(updates)
+    }).catch(() => {});
   }, []);
 
   const isEnrolled = useCallback((courseId) => enrolledIds.includes(courseId), [enrolledIds]);
@@ -155,7 +249,7 @@ export function AppProvider({ children }) {
 
   const toggleEnroll = useCallback(
     (courseId) => {
-      const course = COURSES.find((c) => c.id === courseId);
+      const course = courses.find((c) => c.id === courseId);
       const title = course ? course.title : courseId;
       const currentlyEnrolled = enrolledIds.includes(courseId);
 
@@ -167,22 +261,49 @@ export function AppProvider({ children }) {
       localStorage.setItem(STORAGE_KEYS.ENROLLED, JSON.stringify(nextIds));
       triggerBadgeBump();
 
+      const activityText = currentlyEnrolled
+        ? `Removed "${title}" from My Learning`
+        : `Enrolled in "${title}"`;
+      const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      setActivityLog((prev) => {
+        const next = [{ text: activityText, time }, ...prev].slice(0, 10);
+        localStorage.setItem(STORAGE_KEYS.ACTIVITY, JSON.stringify(next));
+        return next;
+      });
+
+      fetch("/api/learner/enroll", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ courseId })
+      })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (!data) return;
+          if (Array.isArray(data.enrolledIds)) {
+            setEnrolledIds(data.enrolledIds);
+            localStorage.setItem(STORAGE_KEYS.ENROLLED, JSON.stringify(data.enrolledIds));
+          }
+          if (Array.isArray(data.activityLog)) {
+            setActivityLog(data.activityLog);
+            localStorage.setItem(STORAGE_KEYS.ACTIVITY, JSON.stringify(data.activityLog));
+          }
+        })
+        .catch(() => {});
+
       if (!currentlyEnrolled) {
-        logActivity(`Enrolled in "${title}"`);
         showToast(`Enrolled in ${title}`, "success");
         return true;
       }
 
-      logActivity(`Removed "${title}" from My Learning`);
       showToast(`Removed ${title} from My Learning`);
       return false;
     },
-    [enrolledIds, logActivity, showToast, triggerBadgeBump]
+    [courses, enrolledIds, showToast, triggerBadgeBump]
   );
 
   const toggleLessonDone = useCallback(
     (courseId, lessonIndex) => {
-      const course = COURSES.find((c) => c.id === courseId);
+      const course = courses.find((c) => c.id === courseId);
       const lessonName =
         course && course.lessons[lessonIndex] ? course.lessons[lessonIndex] : `Lesson ${lessonIndex + 1}`;
       const existing = Array.isArray(progressMap[courseId]) ? [...progressMap[courseId]] : [];
@@ -204,18 +325,50 @@ export function AppProvider({ children }) {
 
       if (pos === -1) {
         const total = course ? course.lessons.length : 0;
+        const msg =
+          total > 0 && existing.length === total
+            ? `Completed course "${course.title}"!`
+            : `Completed "${lessonName}"`;
+        const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        setActivityLog((prev) => {
+          const next = [{ text: msg, time }, ...prev].slice(0, 10);
+          localStorage.setItem(STORAGE_KEYS.ACTIVITY, JSON.stringify(next));
+          return next;
+        });
+
         if (total > 0 && existing.length === total) {
-          logActivity(`Completed course "${course.title}"!`);
           showToast(`Course completed: ${course.title}!`, "success");
         } else {
-          logActivity(`Completed "${lessonName}"`);
           showToast(`Marked "${lessonName}" complete`, "success");
         }
       } else {
         showToast(`Marked "${lessonName}" incomplete`);
       }
+
+      fetch("/api/learner/progress", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ courseId, lessonIndex })
+      })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (!data) return;
+          if (data.progressMap && typeof data.progressMap === "object") {
+            setProgressMap(data.progressMap);
+            localStorage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify(data.progressMap));
+          }
+          if (Array.isArray(data.enrolledIds)) {
+            setEnrolledIds(data.enrolledIds);
+            localStorage.setItem(STORAGE_KEYS.ENROLLED, JSON.stringify(data.enrolledIds));
+          }
+          if (Array.isArray(data.activityLog)) {
+            setActivityLog(data.activityLog);
+            localStorage.setItem(STORAGE_KEYS.ACTIVITY, JSON.stringify(data.activityLog));
+          }
+        })
+        .catch(() => {});
     },
-    [enrolledIds, logActivity, progressMap, showToast, triggerBadgeBump]
+    [courses, enrolledIds, progressMap, showToast, triggerBadgeBump]
   );
 
   const navigateTo = useCallback((href, pushHistory = true) => {
@@ -296,7 +449,7 @@ export function AppProvider({ children }) {
     if (totalCourses > 0) {
       let sumPct = 0;
       enrolledIds.forEach((cid) => {
-        const course = COURSES.find((c) => c.id === cid);
+        const course = courses.find((c) => c.id === cid);
         if (course && course.lessons.length > 0) {
           const done = Array.isArray(progressMap[cid]) ? progressMap[cid].length : 0;
           sumPct += Math.round((done / course.lessons.length) * 100);
@@ -311,9 +464,12 @@ export function AppProvider({ children }) {
     else if (completedLessons >= 1 || totalCourses >= 1) rank = "Active Learner";
 
     return { totalCourses, completedLessons, avgPct, rank };
-  }, [enrolledIds, progressMap]);
+  }, [courses, enrolledIds, progressMap]);
 
   const value = {
+    courses,
+    learningPaths,
+    apiConnected,
     theme,
     applyTheme,
     profile,

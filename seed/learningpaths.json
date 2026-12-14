@@ -1,0 +1,26 @@
+[
+  {
+    "id": "web-dev-path",
+    "title": "Web Developer Foundation",
+    "bannerClass": "banner-cs",
+    "tag": "Computer Science",
+    "summary": "Start from basic HTML/CSS and add core programming skills for building modern websites.",
+    "courseIds": ["html-css-basics", "python-everybody"]
+  },
+  {
+    "id": "data-analyst-path",
+    "title": "Data & Machine Learning Starter",
+    "bannerClass": "banner-ds",
+    "tag": "Data Science",
+    "summary": "Learn how to clean and query data before stepping into introductory machine learning.",
+    "courseIds": ["data-analytics-intro", "machine-learning-intro"]
+  },
+  {
+    "id": "product-design-path",
+    "title": "Product Design & Delivery",
+    "bannerClass": "banner-des",
+    "tag": "Design & Business",
+    "summary": "Combine user interface basics, accessibility habits, and structured project planning.",
+    "courseIds": ["ui-ux-design", "accessibility-design", "project-management-101"]
+  }
+]
